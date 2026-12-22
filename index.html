@@ -1,404 +1,788 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Abdou Wahid Temi-Tokpè KOUTON</title>
+    <title>Abdou Wahid KOUTON | Site personnel</title>
+
+    <meta name="description" content="Découvrez le parcours, les compétences, les projets et les engagements d'Abdou Wahid KOUTON.">
+    <meta name="author" content="Abdou Wahid KOUTON">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* INTERACTIONS ET NOUVEAUTÉS */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 27px;
+            color: inherit;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .action-btn {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 8px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dark-mode {
+            background: #101820 !important;
+            color: #f1f5f9 !important;
+        }
+
+        .dark-mode section,
+        .dark-mode .carte,
+        .dark-mode .project-card,
+        .dark-mode .profil-card {
+            background: #1b2836 !important;
+            color: #f1f5f9 !important;
+        }
+
+        .dark-mode p,
+        .dark-mode h2,
+        .dark-mode h3,
+        .dark-mode li {
+            color: #e2e8f0;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            border: 1px solid #087f5b;
+            border-radius: 25px;
+            background: transparent;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .filter-btn.active {
+            background: #087f5b;
+            color: white;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        .timeline-item {
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .timeline-detail {
+            display: none;
+            margin-top: 10px;
+            padding: 12px;
+            border-left: 3px solid #087f5b;
+        }
+
+        .timeline-item.open .timeline-detail {
+            display: block;
+        }
+
+        .counter-box {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .counter {
+            font-size: 35px;
+            font-weight: bold;
+            color: #087f5b;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .contact-form button {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #087f5b;
+            color: white;
+            cursor: pointer;
+        }
+
+        #topButton {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: none;
+            border: none;
+            border-radius: 50%;
+            background: #087f5b;
+            color: white;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 999;
+        }
+
+        @media(max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                z-index: 1000;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .dark-mode nav ul {
+                background: #1b2836;
+            }
+
+            .actions {
+                gap: 3px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#apropos">À propos</a>
-    <a href="#parcours">Parcours</a>
-    <a href="#competences">Compétences</a>
-    <a href="#projets">Projets</a>
-    <a href="#contact">Contact</a>
-</nav>
+<!-- NAVIGATION -->
 
-    <header id="accueil">
+<header id="accueil">
 
-    <div class="accueil">
+    <nav>
+        <div class="logo">AK<span>.</span></div>
 
-        <div class="presentation">
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+            ☰
+        </button>
 
-            <p class="bonjour">BIENVENUE SUR MON SITE</p>
+        <ul id="navMenu">
+            <li><a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
+            <li><a href="#apropos" data-fr="À propos" data-en="About">À propos</a></li>
+            <li><a href="#parcours" data-fr="Parcours" data-en="Journey">Parcours</a></li>
+            <li><a href="#competences" data-fr="Compétences" data-en="Skills">Compétences</a></li>
+            <li><a href="#projets" data-fr="Projets" data-en="Projects">Projets</a></li>
+            <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+        </ul>
 
-            <h1>Abdou Wahid Temi-Tokpè KOUTON</h1>
+        <div class="actions">
+            <button class="action-btn" id="languageToggle" title="Changer de langue">EN</button>
+            <button class="action-btn" id="darkToggle" title="Mode sombre">🌙</button>
+        </div>
+    </nav>
 
-            <h2>Professeur Adjoint des Collèges et Lycées du Bénin en Anglais</h2>
+    <div class="hero">
 
-            <p>
-                Passionné par l'éducation, le numérique,
-                l'engagement citoyen et le leadership des jeunes.
+        <div class="hero-text reveal">
+            <p class="welcome" data-fr="BIENVENUE SUR MON ESPACE PERSONNEL" data-en="WELCOME TO MY PERSONAL SPACE">
+                BIENVENUE SUR MON ESPACE PERSONNEL
             </p>
 
-            <a href="#projets" class="bouton">
-                Découvrir mes projets
-            </a>
+            <h1>Abdou Wahid<br>KOUTON</h1>
 
+            <h2 data-fr="Enseignant | Jeune leader | Acteur citoyen"
+                data-en="Teacher | Young Leader | Civic Engagement">
+                Enseignant | Jeune leader | Acteur citoyen
+            </h2>
+
+            <p data-fr="L'éducation, le leadership et l'engagement citoyen au service du développement."
+               data-en="Education, leadership and civic engagement in the service of development.">
+                L'éducation, le leadership et l'engagement citoyen au service du développement.
+            </p>
+
+            <a href="#apropos" class="btn"
+               data-fr="Découvrir mon parcours"
+               data-en="Discover my journey">
+                Découvrir mon parcours
+            </a>
         </div>
 
-        <div class="photo">
-            <img src="photo.jpg" alt="Abdou Wahid Temi-Tokpè KOUTON">
+        <div class="hero-image reveal">
+            <img src="photo.jpg" alt="Portrait d'Abdou Wahid KOUTON">
         </div>
 
     </div>
-
 </header>
 
-    <main>
 
-        <section id="apropos">
+<!-- A PROPOS -->
 
-    <h2>À propos de moi</h2>
+<section id="apropos" class="reveal">
 
-    <div class="a-propos">
+    <h2 data-fr="À propos de moi" data-en="About me">À propos de moi</h2>
 
-        <div class="a-propos-texte">
+    <p data-fr="Je suis Abdou Wahid KOUTON, Professeur Adjoint des Collèges et Lycées du Bénin en Anglais. Formé à l'École Normale Supérieure de Porto-Novo, je m'intéresse particulièrement à l'éducation, au leadership des jeunes, à la gouvernance et à l'engagement citoyen."
+       data-en="I am Abdou Wahid KOUTON, an Assistant Teacher of English in Benin's secondary schools. Trained at the École Normale Supérieure of Porto-Novo, I am particularly interested in education, youth leadership, governance and civic engagement.">
+       Je suis Abdou Wahid KOUTON, Professeur Adjoint des Collèges et Lycées du Bénin en Anglais. Formé à l'École Normale Supérieure de Porto-Novo, je m'intéresse particulièrement à l'éducation, au leadership des jeunes, à la gouvernance et à l'engagement citoyen.
+    </p>
 
-            <p class="intro">
-                Je suis <strong>Abdou Wahid Temi-Tokpè KOUTON</strong>,
-                Professeur Adjoint des Collèges et Lycées du Bénin en Anglais.
+    <p data-fr="Mon parcours repose sur une conviction : les jeunes ne doivent pas seulement être considérés comme les leaders de demain. Ils doivent aussi participer aux décisions et aux transformations d'aujourd'hui."
+       data-en="My journey is built on one conviction: young people should not only be seen as tomorrow's leaders. They must also take part in today's decisions and transformations.">
+       Mon parcours repose sur une conviction : les jeunes ne doivent pas seulement être considérés comme les leaders de demain. Ils doivent aussi participer aux décisions et aux transformations d'aujourd'hui.
+    </p>
+
+</section>
+
+
+<!-- CHIFFRES -->
+
+<section class="reveal">
+
+    <h2 data-fr="Mon engagement en quelques repères"
+        data-en="My commitment at a glance">
+        Mon engagement en quelques repères
+    </h2>
+
+    <div class="stats">
+
+        <div class="counter-box">
+            <div class="counter" data-target="3">0</div>
+            <p data-fr="Années de formation à l'ENS"
+               data-en="Years of training at ENS">
+                Années de formation à l'ENS
             </p>
-
-            <p>
-                Formé à l'École Normale Supérieure de Porto-Novo,
-                je m'intéresse particulièrement à l'éducation,
-                au numérique, au leadership des jeunes et à
-                l'engagement citoyen.
-            </p>
-
-            <p>
-                À travers mes expériences et mes différents engagements,
-                je cherche à contribuer à des initiatives qui favorisent
-                l'éducation, l'innovation, la responsabilité numérique
-                et la participation des jeunes au développement de la société.
-            </p>
-
-            <p>
-                Ce site est un espace où je partage mon parcours,
-                mes projets, mes expériences et les initiatives
-                auxquelles je contribue.
-            </p>
-
         </div>
 
-        <div class="fiche-profil">
+        <div class="counter-box">
+            <div class="counter" data-target="50">0</div>
+            <p data-fr="Jeunes dans la communauté World Merit Bénin"
+               data-en="Young people in the World Merit Benin community">
+                Jeunes dans la communauté World Merit Bénin
+            </p>
+        </div>
 
-            <h3>Profil</h3>
-
-            <p><strong>Profession :</strong><br>
-            Professeur Adjoint des Collèges et Lycées du Bénin en Anglais</p>
-
-            <p><strong>Domaine :</strong><br>
-            Éducation & développement des jeunes</p>
-
-            <p><strong>Formation :</strong><br>
-            École Normale Supérieure de Porto-Novo</p>
-
-            <p><strong>Centres d'intérêt :</strong><br>
-            Éducation · Numérique · Leadership · Citoyenneté</p>
-
+        <div class="counter-box">
+            <div class="counter" data-target="2">0</div>
+            <p data-fr="Langues de communication du site"
+               data-en="Website languages">
+                Langues de communication du site
+            </p>
         </div>
 
     </div>
 
 </section>
-        </section>
 
-        <section id="parcours">
 
-    <h2>Mon parcours</h2>
+<!-- PARCOURS -->
+
+<section id="parcours" class="reveal">
+
+    <h2 data-fr="Mon parcours" data-en="My journey">Mon parcours</h2>
+
+    <p data-fr="Quelques étapes qui ont marqué mon cheminement."
+       data-en="Some milestones that have shaped my journey.">
+       Quelques étapes qui ont marqué mon cheminement.
+    </p>
 
     <div class="timeline">
 
-        <div class="etape">
-            <div class="annee">2016</div>
-            <div class="contenu">
-                <h3>Certificat d'Études Primaires</h3>
-                <p>
-                    École Primaire Publique de Ouèdo-Adjagbo Centre.
-                </p>
+        <div class="timeline-item">
+            <h3>2016 — CEP</h3>
+            <p data-fr="Obtention du Certificat d'Études Primaires."
+               data-en="Primary School Certificate.">
+               Obtention du Certificat d'Études Primaires.
+            </p>
+            <div class="timeline-detail">
+                Première étape de mon parcours scolaire.
             </div>
         </div>
 
-        <div class="etape">
-            <div class="annee">2020</div>
-            <div class="contenu">
-                <h3>BEPC</h3>
-                <p>
-                    CEG La Verdure de Ouèdo.
-                </p>
+        <div class="timeline-item">
+            <h3>2020 — BEPC</h3>
+            <p data-fr="Obtention du Brevet d'Études du Premier Cycle."
+               data-en="Junior Secondary School Certificate.">
+               Obtention du Brevet d'Études du Premier Cycle.
+            </p>
+            <div class="timeline-detail">
+                Une nouvelle étape dans mon parcours académique.
             </div>
         </div>
 
-        <div class="etape">
-            <div class="annee">2023</div>
-            <div class="contenu">
-                <h3>Baccalauréat</h3>
-                <p>
-                    Baccalauréat en Sciences Humaines.
-                </p>
+        <div class="timeline-item">
+            <h3>2023 — Baccalauréat</h3>
+            <p data-fr="Obtention du Baccalauréat, série Sciences Humaines."
+               data-en="Obtained the Baccalaureate in Humanities.">
+               Obtention du Baccalauréat, série Sciences Humaines.
+            </p>
+            <div class="timeline-detail">
+                Début de mon parcours de formation professionnelle.
             </div>
         </div>
 
-        <div class="etape">
-            <div class="annee">2023</div>
-            <div class="contenu">
-                <h3>École Normale Supérieure de Porto-Novo</h3>
-                <p>
-                    Formation professionnelle à l'enseignement
-                    de l'anglais — 14ᵉ promotion.
-                </p>
+        <div class="timeline-item">
+            <h3>2023 — ENS Porto-Novo</h3>
+            <p data-fr="Admission à l'École Normale Supérieure en Anglais."
+               data-en="Admission to the École Normale Supérieure, English department.">
+               Admission à l'École Normale Supérieure en Anglais.
+            </p>
+            <div class="timeline-detail">
+                Formation en enseignement de l'anglais.
             </div>
         </div>
 
-        <div class="etape">
-            <div class="annee">2025 – 2026</div>
-            <div class="contenu">
-                <h3>Stage professionnel</h3>
-                <p>
-                    Stage d'enseignement au Lycée Béhanzin.
-                </p>
+        <div class="timeline-item">
+            <h3>2025–2026 — Stage professionnel</h3>
+            <p data-fr="Stage au Lycée Béhanzin."
+               data-en="Professional teaching internship at Lycée Béhanzin.">
+               Stage au Lycée Béhanzin.
+            </p>
+            <div class="timeline-detail">
+                Mise en pratique des compétences pédagogiques et professionnelles.
             </div>
         </div>
 
-        <div class="etape">
-            <div class="annee">2026</div>
-            <div class="contenu">
-                <h3>Professeur Adjoint</h3>
-                <p>
-                    Professeur Adjoint des Collèges et Lycées
-                    du Bénin en Anglais.
-                </p>
+        <div class="timeline-item">
+            <h3>2026 — Enseignement</h3>
+            <p data-fr="Professeur Adjoint des Collèges et Lycées du Bénin en Anglais."
+               data-en="Assistant Teacher of English in Benin's secondary schools.">
+               Professeur Adjoint des Collèges et Lycées du Bénin en Anglais.
+            </p>
+            <div class="timeline-detail">
+                Engagement dans la transmission des connaissances et la formation des apprenants.
             </div>
+        </div>
+
+    </div>
+
+    <p class="hint" data-fr="Clique sur une étape pour en découvrir davantage."
+       data-en="Click on a milestone to learn more.">
+       Clique sur une étape pour en découvrir davantage.
+    </p>
+
+</section>
+
+
+<!-- COMPETENCES -->
+
+<section id="competences" class="reveal">
+
+    <h2 data-fr="Mes compétences" data-en="My skills">Mes compétences</h2>
+
+    <div class="skills-grid">
+
+        <div class="carte">
+            <h3>📚</h3>
+            <h3 data-fr="Enseignement" data-en="Teaching">Enseignement</h3>
+            <p data-fr="Pédagogie, didactique de l'anglais et accompagnement des apprenants."
+               data-en="Pedagogy, English language teaching and learner support.">
+               Pédagogie, didactique de l'anglais et accompagnement des apprenants.
+            </p>
+        </div>
+
+        <div class="carte">
+            <h3>🌍</h3>
+            <h3 data-fr="Leadership" data-en="Leadership">Leadership</h3>
+            <p data-fr="Mobilisation des jeunes, coordination et travail en équipe."
+               data-en="Youth mobilisation, coordination and teamwork.">
+               Mobilisation des jeunes, coordination et travail en équipe.
+            </p>
+        </div>
+
+        <div class="carte">
+            <h3>💻</h3>
+            <h3 data-fr="Numérique" data-en="Digital skills">Numérique</h3>
+            <p data-fr="Création de contenu, communication digitale et sensibilisation."
+               data-en="Content creation, digital communication and awareness-raising.">
+               Création de contenu, communication digitale et sensibilisation.
+            </p>
+        </div>
+
+        <div class="carte">
+            <h3>🤝</h3>
+            <h3 data-fr="Engagement citoyen" data-en="Civic engagement">Engagement citoyen</h3>
+            <p data-fr="Participation citoyenne, mobilisation communautaire et volontariat."
+               data-en="Civic participation, community mobilisation and volunteering.">
+               Participation citoyenne, mobilisation communautaire et volontariat.
+            </p>
         </div>
 
     </div>
 
 </section>
 
-            <p>
-                Formé à l'École Normale Supérieure de Porto-Novo,
-                je m'intéresse particulièrement à l'éducation,
-                au numérique, au leadership des jeunes et à
-                l'engagement citoyen.
-            </p>
-        </section>
 
-<section id="competences">
+<!-- PROJETS -->
 
-    <h2>Mes compétences</h2>
+<section id="projets" class="reveal">
 
-    <p class="intro-competences">
-        Des compétences développées à travers ma formation,
-        mes expériences professionnelles et mes engagements.
-    </p>
+    <h2 data-fr="Mes projets et engagements"
+        data-en="My projects and commitments">
+        Mes projets et engagements
+    </h2>
 
-    <div class="competences">
+    <div class="filter-buttons">
 
-        <div class="competence">
-            <div class="icone">🎓</div>
-            <h3>Enseignement</h3>
-            <p>
-                Enseignement de l'anglais et conception d'activités
-                pédagogiques adaptées aux apprenants.
-            </p>
-        </div>
+        <button class="filter-btn active" data-filter="all"
+            data-fr="Tous" data-en="All">Tous</button>
 
-        <div class="competence">
-            <div class="icone">💻</div>
-            <h3>Numérique</h3>
-            <p>
-                Création de contenus numériques et intérêt pour
-                le développement web et les nouvelles technologies.
-            </p>
-        </div>
+        <button class="filter-btn" data-filter="leadership"
+            data-fr="Leadership" data-en="Leadership">Leadership</button>
 
-        <div class="competence">
-            <div class="icone">🤝</div>
-            <h3>Leadership</h3>
-            <p>
-                Coordination d'équipes, gestion de projets et
-                mobilisation autour d'initiatives collectives.
+        <button class="filter-btn" data-filter="education"
+            data-fr="Éducation" data-en="Education">Éducation</button>
+
+        <button class="filter-btn" data-filter="citoyen"
+            data-fr="Citoyenneté" data-en="Civic engagement">Citoyenneté</button>
+
+    </div>
+
+    <div class="projects-grid">
+
+        <div class="project-card" data-category="leadership">
+            <h3>World Merit Bénin</h3>
+            <p data-fr="Coordination et mobilisation d'une communauté de jeunes engagés."
+               data-en="Coordination and mobilisation of a community of committed young people.">
+               Coordination et mobilisation d'une communauté de jeunes engagés.
             </p>
         </div>
 
-        <div class="competence">
-            <div class="icone">📢</div>
-            <h3>Communication</h3>
-            <p>
-                Communication digitale, sensibilisation et
-                création de contenus pour les réseaux sociaux.
+        <div class="project-card" data-category="leadership">
+            <h3>BUEP – ENS Porto-Novo</h3>
+            <p data-fr="Ancien Président du Bureau d'Union des Étudiants de Porto-Novo."
+               data-en="Former President of the Students' Union Office at ENS Porto-Novo.">
+               Ancien Président du Bureau d'Union des Étudiants de Porto-Novo.
             </p>
         </div>
 
-        <div class="competence">
-            <div class="icone">🌍</div>
+        <div class="project-card" data-category="education">
+            <h3>Limitless English</h3>
+            <p data-fr="Initiative de promotion et d'apprentissage de la langue anglaise."
+               data-en="An initiative promoting English language learning.">
+               Initiative de promotion et d'apprentissage de la langue anglaise.
+            </p>
+        </div>
+
+        <div class="project-card" data-category="citoyen">
             <h3>Engagement citoyen</h3>
-            <p>
-                Participation à des initiatives liées à la jeunesse,
-                à la citoyenneté et à la cohésion sociale.
-            </p>
-        </div>
-
-        <div class="competence">
-            <div class="icone">🚀</div>
-            <h3>Gestion de projets</h3>
-            <p>
-                Planification, organisation et suivi d'activités
-                et d'initiatives collectives.
+            <p data-fr="Participation à des initiatives de sensibilisation, de salubrité et de mobilisation communautaire."
+               data-en="Involvement in awareness, environmental cleanliness and community mobilisation initiatives.">
+               Participation à des initiatives de sensibilisation, de salubrité et de mobilisation communautaire.
             </p>
         </div>
 
     </div>
 
 </section>
-        
 
-            <section id="projets">
 
-    <h2>Mes projets</h2>
+<!-- CONTACT -->
 
-    <p class="intro-projets">
-        Quelques initiatives et projets auxquels je participe ou que je développe
-        autour de l'éducation, du numérique, de la jeunesse et de l'engagement citoyen.
+<section id="contact" class="reveal">
+
+    <h2 data-fr="Entrons en contact"
+        data-en="Let's get in touch">
+        Entrons en contact
+    </h2>
+
+    <p data-fr="Pour une collaboration, une invitation ou un échange, tu peux me contacter."
+       data-en="For collaboration, invitations or discussions, feel free to contact me.">
+       Pour une collaboration, une invitation ou un échange, tu peux me contacter.
     </p>
 
-    <div class="projets">
+    <div class="social-links">
 
-        <div class="carte-projet">
-            <h3>BUEP ENS Porto-Novo</h3>
+        <a href="mailto:kawtt45@gmail.com">Email</a>
 
-            <p>
-                Engagement dans la vie estudiantine et contribution à la
-                réalisation d'initiatives au profit des élèves-professeurs.
-            </p>
+        <a href="https://www.facebook.com/abdou.wahid.temitokpe.kouton"
+           target="_blank" rel="noopener noreferrer">Facebook</a>
 
-            <span>Leadership</span>
-        </div>
+        <a href="https://www.linkedin.com/in/abdou-kouton"
+           target="_blank" rel="noopener noreferrer">LinkedIn</a>
 
-        <div class="carte-projet">
-            <h3>Création de contenu</h3>
-
-            <p>
-                Création de contenus de sensibilisation autour de l'intégrité
-                de l'information, de l'usage responsable du numérique et de l'IA.
-            </p>
-
-            <span>Numérique</span>
-        </div>
-
-        <div class="carte-projet">
-            <h3>Éducation</h3>
-
-            <p>
-                Promotion d'une éducation de qualité et partage d'expériences
-                liées à l'enseignement de l'anglais.
-            </p>
-
-            <span>Éducation</span>
-        </div>
-
-        <div class="carte-projet">
-            <h3>Engagement citoyen</h3>
-
-            <p>
-                Participation à des initiatives qui encouragent la citoyenneté,
-                le leadership des jeunes et la cohésion sociale.
-            </p>
-
-            <span>Citoyenneté</span>
-        </div>
+        <a href="https://www.tiktok.com/@abdouwahid.kouton"
+           target="_blank" rel="noopener noreferrer">TikTok</a>
 
     </div>
 
+    <form class="contact-form" id="contactForm">
+
+        <input type="text" id="visitorName" placeholder="Ton nom" required>
+
+        <input type="email" id="visitorEmail" placeholder="Ton adresse e-mail" required>
+
+        <textarea id="visitorMessage" rows="5"
+            placeholder="Ton message..." required></textarea>
+
+        <button type="submit" data-fr="Envoyer le message"
+            data-en="Send message">
+            Envoyer le message
+        </button>
+
+    </form>
+
 </section>
-            </p>
-        </section>
 
-        <section id="contact">
 
-    <h2>Contact</h2>
+<!-- FOOTER -->
 
-    <p class="contact-intro">
-        Vous souhaitez échanger, collaborer ou simplement en savoir
-        davantage sur mon parcours et mes projets ?
+<footer>
+
+    <p>© <span id="year"></span> Abdou Wahid KOUTON.</p>
+
+    <p data-fr="Éducation • Leadership • Engagement"
+       data-en="Education • Leadership • Engagement">
+       Éducation • Leadership • Engagement
     </p>
 
-    <div class="contact-container">
+</footer>
 
-        <div class="contact-info">
 
-            <h3>Échangeons</h3>
+<button id="topButton" aria-label="Retour en haut">↑</button>
 
-            <p>
-                Je suis ouvert aux échanges, collaborations et opportunités
-                dans les domaines de l'éducation, du numérique,
-                de la jeunesse et de l'engagement citoyen.
-            </p>
 
-            <p>
-                📧 <strong>Email :</strong>
-                kawtt45@gmail.com
-            </p>
+<!-- JAVASCRIPT -->
 
-        </div>
+<script>
 
-        <div class="reseaux">
+    // MENU MOBILE
 
-    <h3>Retrouvez-moi</h3>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
 
-    <a href="https://www.facebook.com/abdou.wahid.temitokpe.kouton" 
-       class="reseau" 
-       target="_blank">
-        Facebook
-    </a>
+    menuToggle.addEventListener("click", function() {
+        navMenu.classList.toggle("show");
+    });
 
-    <a href="https://www.linkedin.com/in/abdou-kouton" 
-       class="reseau" 
-       target="_blank">
-        LinkedIn
-    </a>
+    document.querySelectorAll("#navMenu a").forEach(link => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("show");
+        });
+    });
 
-    <a href="https://www.tiktok.com/@abdouwahid.kouton" 
-       class="reseau" 
-       target="_blank">
-        TikTok
-    </a>
 
-</div>
+    // MODE SOMBRE
 
-        </div>
+    const darkToggle = document.getElementById("darkToggle");
 
-    </div>
+    darkToggle.addEventListener("click", function() {
+        document.body.classList.toggle("dark-mode");
 
-</section>
+        darkToggle.textContent =
+            document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
 
-            <p>
-                Vous souhaitez échanger ou collaborer avec moi ?
-            </p>
 
-            <p>
-                Email : Kawtt45@gmail.com
-            </p>
-        </section>
+    // LANGUE FRANÇAIS / ANGLAIS
 
-    </main>
-<a href="#accueil" class="retour-haut">
-    ↑ Retour en haut
-</a>
+    let currentLanguage = "fr";
 
-    <footer>
-        <p>© 2026 Abdou Wahid Temi-Tokpè KOUTON</p>
-    </footer>
+    const languageToggle = document.getElementById("languageToggle");
+
+    languageToggle.addEventListener("click", function() {
+
+        currentLanguage = currentLanguage === "fr" ? "en" : "fr";
+
+        document.documentElement.lang = currentLanguage;
+
+        document.querySelectorAll("[data-fr]").forEach(element => {
+            element.textContent = element.getAttribute("data-" + currentLanguage);
+        });
+
+        languageToggle.textContent =
+            currentLanguage === "fr" ? "EN" : "FR";
+
+    });
+
+
+    // APPARITION DES SECTIONS
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+
+        });
+
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+    });
+
+
+    // PARCOURS INTERACTIF
+
+    document.querySelectorAll(".timeline-item").forEach(item => {
+
+        item.addEventListener("click", function() {
+            this.classList.toggle("open");
+        });
+
+    });
+
+
+    // FILTRE DES PROJETS
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            filterButtons.forEach(btn => btn.classList.remove("active"));
+
+            this.classList.add("active");
+
+            const filter = this.dataset.filter;
+
+            projectCards.forEach(card => {
+
+                if(filter === "all" || card.dataset.category === filter) {
+                    card.classList.remove("hidden");
+                } else {
+                    card.classList.add("hidden");
+                }
+
+            });
+
+        });
+
+    });
+
+
+    // COMPTEURS ANIMÉS
+
+    const counters = document.querySelectorAll(".counter");
+
+    const counterObserver = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting) {
+
+                const counter = entry.target;
+                const target = Number(counter.dataset.target);
+
+                let current = 0;
+
+                const interval = setInterval(() => {
+
+                    current++;
+
+                    counter.textContent = current;
+
+                    if(current >= target) {
+                        clearInterval(interval);
+                    }
+
+                }, 40);
+
+                counterObserver.unobserve(counter);
+
+            }
+
+        });
+
+    });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+
+
+    // RETOUR EN HAUT
+
+    const topButton = document.getElementById("topButton");
+
+    window.addEventListener("scroll", function() {
+
+        topButton.style.display =
+            window.scrollY > 300 ? "block" : "none";
+
+    });
+
+    topButton.addEventListener("click", function() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+
+    // CONTACT PAR EMAIL
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("visitorName").value.trim();
+        const email = document.getElementById("visitorEmail").value.trim();
+        const message = document.getElementById("visitorMessage").value.trim();
+
+        const subject = encodeURIComponent("Message depuis mon site personnel");
+
+        const body = encodeURIComponent(
+            "Nom : " + name +
+            "\nEmail : " + email +
+            "\n\nMessage :\n" + message
+        );
+
+        window.location.href =
+            "mailto:kawtt45@gmail.com?subject=" + subject + "&body=" + body;
+
+    });
+
+
+    // ANNÉE AUTOMATIQUE
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+</script>
 
 </body>
-
 </html>
