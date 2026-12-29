@@ -677,3 +677,18 @@ body.dark-mode .timeline-item h3 {
     }
 
 }
+.section-image {
+    width: 100%;
+    max-width: 450px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+    margin: 20px auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.section-image:hover {
+    transform: scale(1.03);
+}
